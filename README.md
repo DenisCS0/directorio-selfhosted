@@ -1,43 +1,71 @@
-# SelfHostDeck 🚀
+# SelfHostDeck
 
-> Directorio moderno de herramientas *self-hosted* y alternativas de código abierto a software SaaS comercial, con recetas de Docker Compose listas para desplegar.
+A modern, fast directory of open-source self-hosted alternatives to commercial SaaS, complete with production-ready `docker-compose.yml` recipes and an interactive multi-container stack builder.
 
-🌐 **Web en producción:** [selfhostdeck.com](https://selfhostdeck.com)
+- **Live Site:** [https://selfhostdeck.com](https://selfhostdeck.com)
+- **Docker Compose Stacker:** [https://selfhostdeck.com/en/stacker](https://selfhostdeck.com/en/stacker)
 
----
+<!--
+## Stacker Preview
 
-## ⚡ Características
+Uncomment the line below once you add a screenshot of the Docker Compose Stacker:
 
-- **Catálogo Curado:** Alternativas directas a servicios comerciales (Google Photos, Notion, Trello, etc.).
-- **Despliegue Inmediato:** Archivos `docker-compose.yml` listos para usar con volúmenes persistentes y botón de copiado rápido.
-- **Búsqueda en Tiempo Real:** Filtrado instantáneo por nombre, software comercial y categoría temática.
-- **Métricas Actualizadas:** Conteo de estrellas de GitHub y badges de dificultad técnica (*Fácil, Media, Avanzada*).
-- **Rendimiento Máximo:** Frontend estático ultraligero construido sobre la arquitectura de islas de Astro.
-
----
-
-## 🛠️ Stack Tecnológico
-
-- **Frontend:** [Astro](https://astro.build/) + TypeScript + CSS nativo modular.
-- **Base de Datos:** [Supabase](https://supabase.com/) (PostgreSQL) con Row Level Security (RLS).
-- **Automatización:** Scripts en Python para análisis e ingesta de datos.
-- **Despliegue & DNS:** Cloudflare / Vercel con proxy seguro y protección anti-scrapers.
+![SelfHostDeck Docker Compose Stacker](./public/stacker-preview.png)
+-->
 
 ---
 
-## 💻 Instalación en Local
+## Key Features
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/DenisCS0/directorio-selfhosted.git
-   cd directorio-selfhosted
+- **Bilingual Catalog (ES / EN):** Curated self-hosted alternatives to popular commercial SaaS (Google Photos, Notion, Trello, Slack, etc.) with real-time search, category filtering, GitHub star metrics, head-to-head comparisons, and pre-built stacks.
+- **Docker Compose Stacker:** Combine multiple self-hosted applications into a single, ready-to-deploy `docker-compose.yml` with **automatic service and volume collision resolution**, host port conflict warnings, shareable stack URLs, and on-the-fly `.env` secret generation.
+- **Hardware Sizer:** Real-time sizing engine that estimates minimum RAM requirements, validates `ARM64` (Raspberry Pi) vs. `x86_64` compatibility, and recommends an appropriate homelab hardware tier for your selected stack.
+- **Automated Pipeline:** Automated data ingestion and enrichment workflows alongside scheduled GitHub Actions jobs to keep tool metadata, repository metrics, and backend services continuously up to date.
 
 ---
 
-## 📄 Licencia y Derechos de Autor
+## Tech Stack
 
-© 2026 **SelfHostDeck** — Todos los derechos reservados.
+| Layer | Technology |
+| --- | --- |
+| **Frontend** | [Astro](https://astro.build/) (static-first architecture + native ES/EN i18n), TypeScript, modular CSS |
+| **Database** | [Supabase](https://supabase.com/) (PostgreSQL with Row Level Security) |
+| **Hosting & Edge** | [Vercel](https://vercel.com/) |
+| **Containerization** | [Docker](https://www.docker.com/) & Docker Compose (`docker-compose.yml` / `.env` generation) |
+| **Automation** | [GitHub Actions](https://github.com/features/actions) (scheduled maintenance & automated pipelines) |
 
-El código fuente de este repositorio es público únicamente con fines educativos, de auditoría técnica y muestra de portfolio:
-* **No está permitido** el uso comercial, redistribución, reventa o despliegue de copias públicas directas (clones) de esta plataforma o sus datos sin autorización previa por escrito del autor.
-* Para colaboraciones, sugerencias o reporte de incidencias, puedes abrir un *Issue* o enviar un mensaje a través del formulario de contacto de la web.
+---
+
+## Local Development
+
+### Prerequisites
+
+- **Node.js** `>= 22.12.0`
+- **npm**
+
+### Setup
+
+```bash
+git clone https://github.com/DenisCS0/directorio-selfhosted.git
+cd directorio-selfhosted
+npm install
+npm run dev
+```
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Astro development server |
+| `npm run build` | Build the static production site into `./dist` |
+| `npm run preview` | Preview the production build locally |
+
+---
+
+## License & Copyright
+
+© 2026 **SelfHostDeck** — All rights reserved. See [LICENSE.md](./LICENSE.md) for full terms.
+
+This repository is publicly available strictly for educational purposes, technical review, and portfolio showcase. Commercial use, redistribution, resale, or public redeployment of this platform or its datasets without prior written permission from the copyright holder is prohibited.
+
+For bug reports, tool suggestions, or collaboration inquiries, feel free to open an Issue or reach out via the contact form on [selfhostdeck.com](https://selfhostdeck.com).

@@ -1,0 +1,227 @@
+---
+import { getActiveAffiliates, type SiteAffiliate } from '../utils/affiliates';
+
+interface Props {
+  lang: 'es' | 'en';
+  toolName?: string;
+  ramMb?: number | null;
+  compatibleArm?: boolean | null;
+}
+
+const { lang, toolName, ramMb, compatibleArm } = Astro.props;
+const es = lang === 'es';
+
+const activeRows = await getActiveAffiliates();
+const byKey = new Map<string, SiteAffiliate>();
+for (const row of activeRows) {
+  byKey.set(row.clave.toLowerCase().trim(), row);
+}
+
+const vpsItem = byKey.get('vps');
+
+const supportsArm = compatibleArm !== false;
+const effectiveRamMb = typeof ramMb === 'number' && !Number.isNaN(ramMb)
+  ? ramMb
+  : (toolName ? 512 : 4096);
+
+const preferredHwKey = supportsArm && effectiveRamMb <= 2048 ? 'raspberry' : 'minipc';
+const hwItem =
+  byKey.get(preferredHwKey) ||
+  (preferredHwKey === 'raspberry' ? byKey.get('minipc') : undefined);
+
+interface BannerOption {
+  clave: string;
+  tag: string;
+  icon: string;
+  nombre: string;
+  url: string;
+  nota: string;
+}
+
+const options: BannerOption[] = [];
+
+if (vpsItem) {
+  options.push({
+    clave: 'vps',
+    tag: es ? 'Servidor Cloud (VPS)' : 'Cloud Server (VPS)',
+    icon: '☁️',
+    nombre: vpsItem.nombre,
+    url: vpsItem.url,
+    nota: (es ? vpsItem.nota_es : vpsItem.nota_en) || vpsItem.nota_es || vpsItem.nota_en || ''
+  });
+}
+
+if (hwItem) {
+  const isPi = hwItem.clave.toLowerCase().trim() === 'raspberry';
+  options.push({
+    clave: hwItem.clave,
+    tag: isPi
+      ? (es ? 'Homelab ARM64' : 'ARM64 Homelab')
+      : (es ? 'Homelab x86' : 'x86 Homelab'),
+    icon: isPi ? '🥧' : '🖥️',
+    nombre: hwItem.nombre,
+    url: hwItem.url,
+    nota: (es ? hwItem.nota_es : hwItem.nota_en) || hwItem.nota_es || hwItem.nota_en || ''
+  });
+}
+
+const heading = toolName
+  ? (es ? `¿Dónde desplegar ${toolName}?` : `Where to deploy ${toolName}?`)
+  : (es ? '¿Dónde desplegar este stack?' : 'Where to deploy this stack?');
+
+const subtitle = es
+  ? 'Opciones recomendadas según los requisitos de memoria y arquitectura:'
+  : 'Recommended options based on memory and architecture requirements:';
+
+const disclosure = es
+  ? 'Algunos enlaces son de afiliado y ayudan a mantener SelfHostDeck sin coste adicional para ti.'
+  : 'Some links are affiliate links that help support SelfHostDeck at no extra cost to you.';
+---
+
+{options.length > 0 && (
+  <aside class="deploy-banner" aria-label={heading}>
+    <div class="deploy-banner-head">
+      <div class="deploy-banner-title">{heading}</div>
+      <p class="deploy-banner-sub">{subtitle}</p>
+    </div>
+
+    <div class={`deploy-banner-grid ${options.length === 1 ? 'single' : ''}`}>
+      {options.map((opt) => (
+        <a
+          href={opt.url}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="deploy-option"
+        >
+          <span class="deploy-option-icon" aria-hidden="true">{opt.icon}</span>
+          <span class="deploy-option-body">
+            <span class="deploy-option-tag">{opt.tag}</span>
+            <span class="deploy-option-name">{opt.nombre}</span>
+            {opt.nota && <span class="deploy-option-note">{opt.nota}</span>}
+          </span>
+          <span class="deploy-option-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+
+    <p class="deploy-banner-disclosure">{disclosure}</p>
+  </aside>
+)}
+
+<style>
+  .deploy-banner {
+    background: #131d31;
+    border: 1px solid #233147;
+    border-radius: 10px;
+    padding: 1.05rem 1.25rem;
+    margin: 1.25rem 0 1.5rem 0;
+  }
+
+  .deploy-banner-head {
+    margin-bottom: 0.8rem;
+  }
+
+  .deploy-banner-title {
+    color: #f1f5f9;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .deploy-banner-sub {
+    color: #94a3b8;
+    font-size: 0.78rem;
+    margin: 0.2rem 0 0 0;
+    line-height: 1.4;
+  }
+
+  .deploy-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .deploy-banner-grid.single {
+    grid-template-columns: 1fr;
+  }
+
+  .deploy-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #0c1524;
+    border: 1px solid #233147;
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    text-decoration: none;
+    color: #e2e8f0;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .deploy-option:hover {
+    border-color: #38bdf8;
+    background: #172236;
+    transform: translateY(-1px);
+  }
+
+  .deploy-option-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .deploy-option-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 0.1rem;
+  }
+
+  .deploy-option-tag {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #38bdf8;
+    font-weight: 700;
+  }
+
+  .deploy-option-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .deploy-option-note {
+    font-size: 0.76rem;
+    color: #94a3b8;
+    line-height: 1.3;
+  }
+
+  .deploy-option-arrow {
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+  }
+
+  .deploy-option:hover .deploy-option-arrow {
+    color: #38bdf8;
+  }
+
+  .deploy-banner-disclosure {
+    margin: 0.75rem 0 0 0;
+    font-size: 0.72rem;
+    color: #64748b;
+    line-height: 1.4;
+  }
+</style>

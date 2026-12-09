@@ -1,6 +1,7 @@
 ---
 import { createClient } from '@supabase/supabase-js';
 import { toSlug } from '../../utils/slug';
+import DeployBanner from '../../components/DeployBanner.astro';
 
 export async function getStaticPaths() {
   const supabaseUrl = 'https://lffmkpexmtjwtvlgvkcj.supabase.co';
@@ -797,6 +798,13 @@ const jsonLd = {
         </div>
       </div>
     )}
+
+    <DeployBanner
+      lang="es"
+      toolName={item.nombre}
+      ramMb={item.ram_mb}
+      compatibleArm={item.compatible_arm}
+    />
 
     <div class="actions-row">
       <a href={item.url_repo} target="_blank" rel="noopener noreferrer" class="btn">

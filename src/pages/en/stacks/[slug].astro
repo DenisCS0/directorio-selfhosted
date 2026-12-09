@@ -53,6 +53,8 @@ const dificultadFinal = stack.dificultad_en || DIFICULTAD_EN[stack.dificultad] |
 const nombreFinal = stack.nombre_en || stack.nombre;
 const descFinal = stack.descripcion_en || stack.descripcion;
 const reqsFinal = stack.requisitos_minimos_en || stack.requisitos_minimos;
+const urlEs = `/stacks/${slug}`;
+const urlEn = `/en/stacks/${slug}`;
 ---
 
 <html lang="en">
@@ -62,6 +64,12 @@ const reqsFinal = stack.requisitos_minimos_en || stack.requisitos_minimos;
   <title>{nombreFinal} | Homelab Docker Stack SelfHostDeck</title>
   <meta name="description" content={descFinal} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- SEO Canonical & Hreflang -->
+  <link rel="canonical" href={`https://selfhostdeck.com${urlEn}`} />
+  <link rel="alternate" hreflang="es" href={`https://selfhostdeck.com${urlEs}`} />
+  <link rel="alternate" hreflang="en" href={`https://selfhostdeck.com${urlEn}`} />
+  <link rel="alternate" hreflang="x-default" href={`https://selfhostdeck.com${urlEn}`} />
   <style>
     :root {
       --bg: #0b1120;

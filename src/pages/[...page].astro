@@ -64,7 +64,7 @@ const schemaItemList = {
   "@type": "CollectionPage",
   "name": `SelfHostDeck | Directorio Self-Hosted vs SaaS (Página ${page.currentPage})`,
   "description": "Descubre las mejores alternativas autoalojadas y de código abierto al software SaaS comercial.",
-  "url": `https://selfhostdeck.com${urlEs === '/' ? '' : urlEs}`,
+  "url": `https://selfhostdeck.com${urlEs}`,
   "mainEntity": {
     "@type": "ItemList",
     "numberOfItems": page.data.length,
@@ -89,7 +89,7 @@ const schemaItemList = {
 
   <!-- Metadatos SEO y Canonical -->
   <meta name="description" content="Descubre las mejores alternativas autoalojadas y de código abierto al software SaaS comercial. Controla tus datos y tu homelab." />
-  <link rel="canonical" href={`https://selfhostdeck.com${page.url.current === '/' ? '' : page.url.current}`} />
+  <link rel="canonical" href={`https://selfhostdeck.com${urlEs}`} />
 
   <!-- Etiquetas Hreflang Bidireccionales -->
   <link rel="alternate" hreflang="es" href={`https://selfhostdeck.com${urlEs}`} />
@@ -101,14 +101,14 @@ const schemaItemList = {
 
   <!-- Tarjetas para Discord, Twitter y Redes -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://selfhostdeck.com/" />
+  <meta property="og:url" content={`https://selfhostdeck.com${urlEs}`} />
   <meta property="og:site_name" content="SelfHostDeck" />
   <meta property="og:title" content="SelfHostDeck | Find Self-Hosted SaaS Alternatives" />
   <meta property="og:description" content="Descubre herramientas open-source potentes para reemplazar servicios en la nube." />
   <meta property="og:image" content="https://selfhostdeck.com/og-image.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://selfhostdeck.com/" />
+  <meta name="twitter:url" content={`https://selfhostdeck.com${urlEs}`} />
   <meta name="twitter:title" content="SelfHostDeck | Find Self-Hosted SaaS Alternatives" />
   <meta name="twitter:description" content="Descubre herramientas open-source potentes para reemplazar servicios en la nube." />
   <meta name="twitter:image" content="https://selfhostdeck.com/og-image.png" />

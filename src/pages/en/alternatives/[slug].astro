@@ -50,6 +50,7 @@ export async function getStaticPaths() {
 
 const { servicio, herramientas } = Astro.props;
 const { slug } = Astro.params;
+const isThinContent = herramientas.length < 2;
 
 const urlEs = `/alternativas/${slug}`;
 const urlEn = `/en/alternatives/${slug}`;
@@ -70,6 +71,7 @@ function formatRam(mb: number | undefined | null) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Best Self-Hosted Alternatives to {servicio} (Open Source) | SelfHostDeck</title>
   <meta name="description" content={`Discover the best self-hosted and open-source alternatives to replace ${servicio}. Reclaim privacy and cut down subscription fees.`} />
+  {isThinContent && <meta name="robots" content="noindex, follow" />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- SEO Canonical & Hreflang tags -->

@@ -5,15 +5,7 @@ A modern, fast directory of open-source self-hosted alternatives to commercial S
 - **Live Site:** [https://selfhostdeck.com](https://selfhostdeck.com)
 - **Docker Compose Stacker:** [https://selfhostdeck.com/en/stacker](https://selfhostdeck.com/en/stacker)
 
-<!--
-## Stacker Preview
-
-Uncomment the line below once you add a screenshot of the Docker Compose Stacker:
-
-![SelfHostDeck Docker Compose Stacker](./public/stacker-preview.png)
--->
-
----
+<img width="1354" height="1246" alt="Captura de pantalla 2026-12-09 204917" src="https://github.com/user-attachments/assets/bcc923c6-a9ff-442f-8b25-bf63e9b5601b" />
 
 ## Key Features
 

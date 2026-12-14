@@ -52,10 +52,23 @@ export async function getStaticPaths() {
 
 const { servicio, herramientas } = Astro.props;
 const { slug } = Astro.params;
-const isThinContent = herramientas.length < 2;
+const count = herramientas.length;
+const currentYear = new Date().getFullYear();
+const isThinContent = count < 2;
 
+const siteOrigin = (Astro.site?.origin ?? 'https://selfhostdeck.com').replace(/\/$/, '');
 const urlEs = `/alternativas/${slug}`;
 const urlEn = `/en/alternatives/${slug}`;
+
+const pageTitle =
+  count >= 3
+    ? `Top ${count} alternativas autoalojadas y Open Source a ${servicio} (${currentYear}) | SelfHostDeck`
+    : `Mejores alternativas autoalojadas y Open Source a ${servicio} (${currentYear}) | SelfHostDeck`;
+
+const metaDescription =
+  count === 1
+    ? `Descubre una alternativa gratis, open-source y self-hosted a ${servicio} con Docker Compose. Especificaciones, pros y guía rápida.`
+    : `Compara ${count} alternativas gratis, open-source y self-hosted a ${servicio} con Docker Compose. Especificaciones, pros y guías rápidas.`;
 
 // Días de antigüedad máxima para considerar una herramienta como "Nueva"
 const DIAS_LIMITE_NUEVO = 14;
@@ -71,16 +84,16 @@ function formatRam(mb: number | undefined | null) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mejores alternativas autoalojadas a {servicio} (Open Source) | SelfHostDeck</title>
-  <meta name="description" content={`Descubre las mejores alternativas libres, privadas y autoalojadas para reemplazar ${servicio}. Recupera el control de tus datos.`} />
+  <title>{pageTitle}</title>
+  <meta name="description" content={metaDescription} />
   {isThinContent && <meta name="robots" content="noindex, follow" />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- SEO Canonical y Hreflang -->
-  <link rel="canonical" href={`https://selfhostdeck.com${urlEs}`} />
-  <link rel="alternate" hreflang="es" href={`https://selfhostdeck.com${urlEs}`} />
-  <link rel="alternate" hreflang="en" href={`https://selfhostdeck.com${urlEn}`} />
-  <link rel="alternate" hreflang="x-default" href={`https://selfhostdeck.com${urlEn}`} />
+  <link rel="canonical" href={`${siteOrigin}${urlEs}`} />
+  <link rel="alternate" hreflang="es" href={`${siteOrigin}${urlEs}`} />
+  <link rel="alternate" hreflang="en" href={`${siteOrigin}${urlEn}`} />
+  <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${urlEn}`} />
 
   <style>
     :root {
